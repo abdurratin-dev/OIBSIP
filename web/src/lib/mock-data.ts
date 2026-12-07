@@ -332,3 +332,440 @@ export function calculatePizzaBuilderPrice(
   );
   return base + sauce + cheese + vegetables;
 }
+
+// ---------------------------------------------------------------------------
+// Admin-specific interfaces and mock data (temporary UI data — not real backend)
+// ---------------------------------------------------------------------------
+
+export type IngredientCategory = 'base' | 'sauce' | 'cheese' | 'vegetable';
+
+export interface InventoryItem {
+  id: string;
+  name: string;
+  category: IngredientCategory;
+  quantity: number;
+  unit: 'kg' | 'pieces' | 'liters' | 'packs';
+  threshold: number;
+  costPerUnit: number;
+  lastUpdated: string;
+  supplier: string;
+}
+
+export interface PaymentTransaction {
+  id: string;
+  transactionId: string;
+  orderId: string;
+  orderNumber: string;
+  customerName: string;
+  customerEmail: string;
+  amount: number;
+  currency: string;
+  paymentStatus: 'paid' | 'pending' | 'failed' | 'refunded';
+  paymentMethod: 'sslcommerz' | 'cash' | 'card';
+  sslcommerzReference?: string;
+  paymentDate: string;
+}
+
+export interface Customer {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  status: 'Active' | 'Blocked';
+  totalOrders: number;
+  totalSpent: number;
+  lastOrderDate?: string;
+  createdAt: string;
+  emailVerified: boolean;
+}
+
+export interface AdminNotification {
+  id: string;
+  title: string;
+  message: string;
+  type: 'stock' | 'order' | 'system' | 'security';
+  priority: 'low' | 'medium' | 'high' | 'critical';
+  read: boolean;
+  createdAt: string;
+}
+
+export interface ReportData {
+  date: string;
+  revenue: number;
+  orders: number;
+  customers: number;
+}
+
+export interface PizzaManagementItem {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  available: boolean;
+  image: string;
+  description: string;
+  createdAt: string;
+}
+
+// ---------------------------------------------------------------------------
+// Temporary admin mock data — replace with real API integration
+// ---------------------------------------------------------------------------
+
+export const MOCK_ADMIN_ORDERS: PaymentTransaction[] = [
+  {
+    id: 'pay_001',
+    transactionId: 'SC_TXN_20261205_001',
+    orderId: 'ord_001',
+    orderNumber: 'PD-1001',
+    customerName: 'Jane Doe',
+    customerEmail: 'jane@example.com',
+    amount: 28.98,
+    currency: 'USD',
+    paymentStatus: 'paid',
+    paymentMethod: 'sslcommerz',
+    sslcommerzReference: 'SSL_20261205_183000_001',
+    paymentDate: '2026-12-05T18:30:00Z',
+  },
+  {
+    id: 'pay_002',
+    transactionId: 'SC_TXN_20261203_002',
+    orderId: 'ord_002',
+    orderNumber: 'PD-1002',
+    customerName: 'Jane Doe',
+    customerEmail: 'jane@example.com',
+    amount: 34.97,
+    currency: 'USD',
+    paymentStatus: 'paid',
+    paymentMethod: 'sslcommerz',
+    sslcommerzReference: 'SSL_20261203_121500_002',
+    paymentDate: '2026-12-03T12:15:00Z',
+  },
+  {
+    id: 'pay_003',
+    transactionId: 'SC_TXN_20261201_003',
+    orderId: 'ord_003',
+    orderNumber: 'PD-1003',
+    customerName: 'Jane Doe',
+    customerEmail: 'jane@example.com',
+    amount: 22.49,
+    currency: 'USD',
+    paymentStatus: 'paid',
+    paymentMethod: 'sslcommerz',
+    sslcommerzReference: 'SSL_20261201_194500_003',
+    paymentDate: '2026-12-01T19:45:00Z',
+  },
+  {
+    id: 'pay_004',
+    transactionId: 'SC_TXN_20261128_004',
+    orderId: 'ord_004',
+    orderNumber: 'PD-1004',
+    customerName: 'Jane Doe',
+    customerEmail: 'jane@example.com',
+    amount: 41.50,
+    currency: 'USD',
+    paymentStatus: 'refunded',
+    paymentMethod: 'sslcommerz',
+    sslcommerzReference: 'SSL_20261128_200000_004',
+    paymentDate: '2026-11-28T20:00:00Z',
+  },
+];
+
+export const MOCK_ADMIN_INVENTORY: InventoryItem[] = [
+  {
+    id: 'inv_001',
+    name: 'Thin Crust Dough',
+    category: 'base',
+    quantity: 12.5,
+    unit: 'kg',
+    threshold: 5,
+    costPerUnit: 2.50,
+    lastUpdated: '2026-12-05T10:00:00Z',
+    supplier: 'FreshDough Co.',
+  },
+  {
+    id: 'inv_002',
+    name: 'Classic Crust Dough',
+    category: 'base',
+    quantity: 8.0,
+    unit: 'kg',
+    threshold: 5,
+    costPerUnit: 2.00,
+    lastUpdated: '2026-12-05T10:00:00Z',
+    supplier: 'FreshDough Co.',
+  },
+  {
+    id: 'inv_003',
+    name: 'Pan Crust Dough',
+    category: 'base',
+    quantity: 3.0,
+    unit: 'kg',
+    threshold: 5,
+    costPerUnit: 3.00,
+    lastUpdated: '2026-12-04T14:30:00Z',
+    supplier: 'FreshDough Co.',
+  },
+  {
+    id: 'inv_004',
+    name: 'Stuffed Crust Dough',
+    category: 'base',
+    quantity: 1.5,
+    unit: 'kg',
+    threshold: 5,
+    costPerUnit: 3.50,
+    lastUpdated: '2026-12-03T16:00:00Z',
+    supplier: 'FreshDough Co.',
+  },
+  {
+    id: 'inv_005',
+    name: 'Tomato Sauce',
+    category: 'sauce',
+    quantity: 15.0,
+    unit: 'liters',
+    threshold: 10,
+    costPerUnit: 4.00,
+    lastUpdated: '2026-12-05T09:00:00Z',
+    supplier: 'SauceMakers Inc.',
+  },
+  {
+    id: 'inv_006',
+    name: 'BBQ Sauce',
+    category: 'sauce',
+    quantity: 8.0,
+    unit: 'liters',
+    threshold: 8,
+    costPerUnit: 5.00,
+    lastUpdated: '2026-12-05T09:00:00Z',
+    supplier: 'SauceMakers Inc.',
+  },
+  {
+    id: 'inv_007',
+    name: 'Alfredo Sauce',
+    category: 'sauce',
+    quantity: 2.0,
+    unit: 'liters',
+    threshold: 5,
+    costPerUnit: 6.00,
+    lastUpdated: '2026-12-02T11:00:00Z',
+    supplier: 'SauceMakers Inc.',
+  },
+  {
+    id: 'inv_008',
+    name: 'Mozzarella Cheese',
+    category: 'cheese',
+    quantity: 20.0,
+    unit: 'kg',
+    threshold: 10,
+    costPerUnit: 8.00,
+    lastUpdated: '2026-12-05T08:00:00Z',
+    supplier: 'DairyFresh Ltd.',
+  },
+  {
+    id: 'inv_009',
+    name: 'Cheddar Cheese',
+    category: 'cheese',
+    quantity: 12.0,
+    unit: 'kg',
+    threshold: 8,
+    costPerUnit: 7.50,
+    lastUpdated: '2026-12-05T08:00:00Z',
+    supplier: 'DairyFresh Ltd.',
+  },
+  {
+    id: 'inv_010',
+    name: 'Vegan Cheese',
+    category: 'cheese',
+    quantity: 1.0,
+    unit: 'kg',
+    threshold: 5,
+    costPerUnit: 12.00,
+    lastUpdated: '2026-11-30T09:00:00Z',
+    supplier: 'DairyFresh Ltd.',
+  },
+  {
+    id: 'inv_011',
+    name: 'Bell Peppers',
+    category: 'vegetable',
+    quantity: 25.0,
+    unit: 'kg',
+    threshold: 10,
+    costPerUnit: 3.00,
+    lastUpdated: '2026-12-05T07:00:00Z',
+    supplier: 'GreenHarvest Farms.',
+  },
+  {
+    id: 'inv_012',
+    name: 'Mushrooms',
+    category: 'vegetable',
+    quantity: 4.0,
+    unit: 'kg',
+    threshold: 5,
+    costPerUnit: 6.00,
+    lastUpdated: '2026-12-04T10:00:00Z',
+    supplier: 'GreenHarvest Farms.',
+  },
+  {
+    id: 'inv_013',
+    name: 'Black Olives',
+    category: 'vegetable',
+    quantity: 18.0,
+    unit: 'kg',
+    threshold: 8,
+    costPerUnit: 9.00,
+    lastUpdated: '2026-12-05T07:00:00Z',
+    supplier: 'GreenHarvest Farms.',
+  },
+];
+
+export const MOCK_ADMIN_CUSTOMERS: Customer[] = [
+  {
+    id: 'cust_001',
+    name: 'Jane Doe',
+    email: 'jane@example.com',
+    role: 'CUSTOMER',
+    status: 'Active',
+    totalOrders: 4,
+    totalSpent: 127.94,
+    lastOrderDate: '2026-12-05T18:30:00Z',
+    createdAt: '2026-10-01T00:00:00Z',
+    emailVerified: true,
+  },
+  {
+    id: 'cust_002',
+    name: 'John Smith',
+    email: 'john@example.com',
+    role: 'CUSTOMER',
+    status: 'Active',
+    totalOrders: 2,
+    totalSpent: 45.98,
+    lastOrderDate: '2026-11-30T19:00:00Z',
+    createdAt: '2026-10-15T00:00:00Z',
+    emailVerified: true,
+  },
+  {
+    id: 'cust_003',
+    name: 'Alice Johnson',
+    email: 'alice@example.com',
+    role: 'CUSTOMER',
+    status: 'Blocked',
+    totalOrders: 1,
+    totalSpent: 18.99,
+    lastOrderDate: '2026-11-20T14:30:00Z',
+    createdAt: '2026-11-01T00:00:00Z',
+    emailVerified: false,
+  },
+  {
+    id: 'cust_004',
+    name: 'Bob Wilson',
+    email: 'bob@example.com',
+    role: 'CUSTOMER',
+    status: 'Active',
+    totalOrders: 7,
+    totalSpent: 203.50,
+    lastOrderDate: '2026-12-04T12:00:00Z',
+    createdAt: '2026-09-20T00:00:00Z',
+    emailVerified: true,
+  },
+];
+
+export const MOCK_ADMIN_NOTIFICATIONS: AdminNotification[] = [
+  {
+    id: 'admin_notif_001',
+    title: 'Low Stock: Vegan Cheese',
+    message: 'Vegan Cheese stock is at 1.0 kg, below the 5 kg threshold.',
+    type: 'stock',
+    priority: 'high',
+    read: false,
+    createdAt: '2026-12-05T08:00:00Z',
+  },
+  {
+    id: 'admin_notif_002',
+    title: 'Low Stock: Mushrooms',
+    message: 'Mushrooms stock is at 4.0 kg, below the 5 kg threshold.',
+    type: 'stock',
+    priority: 'medium',
+    read: false,
+    createdAt: '2026-12-04T10:00:00Z',
+  },
+  {
+    id: 'admin_notif_003',
+    title: 'Order PD-1003 Requires Attention',
+    message: 'Order PD-1003 has been in preparing status for over 2 hours.',
+    type: 'order',
+    priority: 'medium',
+    read: true,
+    createdAt: '2026-12-01T22:00:00Z',
+  },
+  {
+    id: 'admin_notif_004',
+    title: 'Critical: Stuffed Crust Dough',
+    message: 'Stuffed Crust Dough stock is critically low at 1.5 kg.',
+    type: 'stock',
+    priority: 'critical',
+    read: false,
+    createdAt: '2026-12-03T16:00:00Z',
+  },
+];
+
+export const MOCK_ADMIN_REPORTS: ReportData[] = [
+  { date: '2026-11-28', revenue: 41.50, orders: 1, customers: 1 },
+  { date: '2026-11-29', revenue: 0, orders: 0, customers: 0 },
+  { date: '2026-11-30', revenue: 45.98, orders: 2, customers: 1 },
+  { date: '2026-12-01', revenue: 22.49, orders: 1, customers: 1 },
+  { date: '2026-12-02', revenue: 0, orders: 0, customers: 0 },
+  { date: '2026-12-03', revenue: 34.97, orders: 1, customers: 1 },
+  { date: '2026-12-04', revenue: 0, orders: 0, customers: 0 },
+  { date: '2026-12-05', revenue: 28.98, orders: 1, customers: 1 },
+];
+
+export const MOCK_ADMIN_PIZZAS: PizzaManagementItem[] = [
+  {
+    id: 'pizza_001',
+    name: 'Margherita Classic',
+    category: 'Classic',
+    price: 12.99,
+    available: true,
+    image: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=500&q=80',
+    description: 'Fresh mozzarella, tomato sauce, basil, and extra virgin olive oil.',
+    createdAt: '2026-10-01T00:00:00Z',
+  },
+  {
+    id: 'pizza_002',
+    name: 'Pepperoni Fire',
+    category: 'Meat',
+    price: 15.99,
+    available: true,
+    image: 'https://images.unsplash.com/photo-1574107087740-2210e9628d26?w=500&q=80',
+    description: 'Spicy pepperoni, mozzarella, tomato sauce, and chili flakes.',
+    createdAt: '2026-10-05T00:00:00Z',
+  },
+  {
+    id: 'pizza_003',
+    name: 'Veggie Garden',
+    category: 'Vegetarian',
+    price: 14.49,
+    available: true,
+    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80',
+    description: 'Bell peppers, mushrooms, onions, olives, and mozzarella.',
+    createdAt: '2026-10-10T00:00:00Z',
+  },
+  {
+    id: 'pizza_004',
+    name: 'BBQ Chicken',
+    category: 'Premium',
+    price: 16.99,
+    available: true,
+    image: 'https://images.unsplash.com/photo-15652996249e4-6fb043b3463b?w=500&q=80',
+    description: 'Grilled chicken, BBQ sauce, red onions, and cilantro.',
+    createdAt: '2026-10-15T00:00:00Z',
+  },
+  {
+    id: 'pizza_005',
+    name: 'Meat Lovers',
+    category: 'Meat',
+    price: 17.99,
+    available: false,
+    image: 'https://images.unsplash.com/photo-1529257828012-89342c9b83e6?w=500&q=80',
+    description: 'Pepperoni, sausage, bacon, ham, and ground beef.',
+    createdAt: '2026-10-20T00:00:00Z',
+  },
+];
