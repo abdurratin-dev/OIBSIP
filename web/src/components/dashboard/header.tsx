@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { MobileNav } from './mobile-nav';
+import { SidebarTrigger } from '../ui/sidebar';
 
 interface DashboardHeaderProps {
   title: string;
@@ -28,35 +29,13 @@ export function DashboardHeader({
 
   return (
     <>
-      {showMobileMenu && (
-        <div className="lg:hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-background/50 backdrop-blur sticky top-0 z-20">
-            <button
-              onClick={() => setMobileOpen(true)}
-              className="rounded-xl p-2 text-muted-foreground hover:bg-muted transition-colors"
-              aria-label="Open menu"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
-            <div className="flex items-center gap-2">
-              <Link
-                href="/dashboard"
-                className="flex items-center gap-1.5 text-sm font-semibold text-orange-600 dark:text-orange-400"
-              >
-                <ShoppingCart className="h-4 w-4" /> Dashboard
-              </Link>
-            </div>
-          </div>
-          <MobileNav open={mobileOpen} onClose={() => setMobileOpen(false)} />
-        </div>
-      )}
-
       <div
         className={cn(
           'flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-border bg-background/50 backdrop-blur sticky top-0 z-20 px-6 py-4',
           className
         )}
       >
+        <SidebarTrigger />
         <div className="flex flex-col gap-1">
           <h1 className="text-lg font-semibold text-foreground">{title}</h1>
           {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}

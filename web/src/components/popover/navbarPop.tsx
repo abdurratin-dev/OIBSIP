@@ -32,6 +32,14 @@ export default function UserPopover() {
     await authClient.signOut();
     router.push('/sign-in');
   };
+
+  const hendleDashboardRedirect = () =>{
+    if(user?.role === "ADMIN"){
+      router.push('/dashboard/admin')
+    } else {
+      router.push('/dashboard/user')
+    }
+  }
   return (
     <Popover>
       <PopoverTrigger>
@@ -84,8 +92,8 @@ export default function UserPopover() {
 
         {/* Footer Actions */}
         <div className="border-t p-4 flex gap-2">
-          <Button variant="outline" size="sm" className="flex-1">
-            View Profile
+          <Button variant="outline" size="sm" className="flex-1" onClick={hendleDashboardRedirect}>
+            Dashboard
           </Button>
           <Button variant="destructive" size="sm" className="flex-1" onClick={handleSignOut}>
             Sign out

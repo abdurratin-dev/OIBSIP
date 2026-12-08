@@ -1,10 +1,11 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useAuth } from '@/components/auth-provider';
-import { Sidebar } from '@/components/dashboard/sidebar';
-import { DashboardHeader } from '@/components/dashboard/header';
+import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/components/auth-provider";
+import { DashboardHeader } from "@/components/dashboard/header";
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/dashboard/sidebar";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -15,8 +16,6 @@ interface DashboardLayoutProps {
 
 export default function DashboardLayout({
   children,
-  title,
-  subtitle,
   showSidebar = true,
 }: DashboardLayoutProps) {
   const router = useRouter();
@@ -30,7 +29,7 @@ export default function DashboardLayout({
   // Redirect to sign-in if not authenticated and session is no longer pending
   useEffect(() => {
     if (mounted && !isPending && !isAuthenticated) {
-      router.push('/sign-in');
+      router.push("/sign-in");
     }
   }, [mounted, isPending, isAuthenticated, router]);
 
@@ -50,19 +49,15 @@ export default function DashboardLayout({
     return null;
   }
 
-  const pageTitle = title || 'Dashboard';
+  const pageTitle = "Dashboard";
 
   return (
-    <div className="min-h-screen bg-background">
-      {showSidebar && <Sidebar />}
-      <div className={showSidebar ? 'lg:pl-64' : 'p-4'}>
-        {showSidebar && title && (
-          <DashboardHeader title={pageTitle} subtitle={subtitle} />
-        )}
-        <main className="lg:pl-64 p-4 space-y-6">
-          {children}
-        </main>
+    <SidebarProvider>
+      <AppSidebar />
+      <div>
+        <DashboardHeader title={pageTitle} />
+        <main className="lg:pl-64 p-4 space-y-6">{children}</main>
       </div>
-    </div>
+    </SidebarProvider>
   );
 }

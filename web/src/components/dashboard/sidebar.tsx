@@ -1,10 +1,11 @@
-'use client';
+"use client"
 
-import Link from 'next/link';
+import * as React from "react"
+import Link from "next/link"
 import {
   Home,
   Pizza,
-  Utensils,
+  UtensilsCrossed,
   Clock,
   User,
   MapPin,
@@ -12,136 +13,177 @@ import {
   Settings,
   LogOut,
   Package,
-} from 'lucide-react';
-import { useAuth } from '@/components/auth-provider';
-import { usePathname } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-import { authClient } from '@/lib/auth-client';
+  ShieldCheck,
+} from "lucide-react"
+import { usePathname } from "next/navigation"
+
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarRail,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Separator } from "@/components/ui/separator"
+import { cn } from "@/lib/utils"
+import { useAuth } from "@/components/auth-provider"
+import { authClient } from "@/lib/auth-client"
 
 interface SidebarItem {
-  href: string;
-  label: string;
-  icon: React.ReactNode;
+  title: string
+  url: string
+  icon: React.ComponentType<{ className?: string }>
 }
 
-const USER_SIDEBAR_ITEMS: SidebarItem[] = [
-  { href: '/dashboard/user', label: 'Overview', icon: <Home className="h-5 w-5" /> },
-  { href: '/dashboard/user/pizzas', label: 'Browse Pizzas', icon: <Pizza className="h-5 w-5" /> },
-  { href: '/dashboard/user/custom-pizza', label: 'Custom Pizza', icon: <Utensils className="h-5 w-5" /> },
-  { href: '/dashboard/user/orders', label: 'My Orders', icon: <Clock className="h-5 w-5" /> },
-  { href: '/dashboard/user/profile', label: 'My Profile', icon: <User className="h-5 w-5" /> },
-  { href: '/dashboard/user/addresses', label: 'Addresses', icon: <MapPin className="h-5 w-5" /> },
-  { href: '/dashboard/user/notifications', label: 'Notifications', icon: <Bell className="h-5 w-5" /> },
-  { href: '/dashboard/user/settings', label: 'Settings', icon: <Settings className="h-5 w-5" /> },
-];
-
-const ADMIN_SIDEBAR_ITEMS: SidebarItem[] = [
-  {href : '/dashboard/admin', label : 'Overview', icon : <Home className="h-5 w-5" />},
-  {href : '/dashboard/admin/pizzas', label : 'Manage Pizzas', icon : <Pizza className="h-5 w-5" />},
-  {href : '/dashboard/admin/orders', label : 'Manage Orders', icon : <Clock className="h-5 w-5" />},
-  {href : '/dashboard/admin/users', label : 'Manage Users', icon : <User className="h-5 w-5" />},
-  {href : '/dashboard/admin/notifications', label : 'Notifications', icon : <Bell className="h-5 w-5" />},
-  {href : '/dashboard/admin/inventory', label : 'Inventory', icon : <Package className="h-5 w-5" />},
-  {href : '/dashboard/admin/payments', label : 'Payments', icon : <Settings className="h-5 w-5" />},
-  {href : '/dashboard/admin/reports', label : 'Reports', icon : <Settings className="h-5 w-5" />},
-  {href : '/dashboard/admin/stock-alerts', label : 'Stock Alerts', icon : <Settings className="h-5 w-5" />},
-  {href : '/dashboard/admin/settings', label : 'Settings', icon : <Settings className="h-5 w-5" />},
+const USER_ITEMS: SidebarItem[] = [
+  { title: "Overview", url: "/dashboard/user", icon: Home },
+  { title: "Browse Pizzas", url: "/dashboard/user/pizzas", icon: Pizza },
+  { title: "Custom Pizza", url: "/dashboard/user/custom-pizza", icon: UtensilsCrossed },
+  { title: "My Orders", url: "/dashboard/user/orders", icon: Clock },
+  { title: "Addresses", url: "/dashboard/user/addresses", icon: MapPin },
+  { title: "Notifications", url: "/dashboard/user/notifications", icon: Bell },
+  { title: "Settings", url: "/dashboard/user/settings", icon: Settings },
 ]
-interface SidebarProps {
-  onClose?: () => void;
-  className?: string;
-}
 
-export function Sidebar({ onClose, className }: SidebarProps) {
-  const { signOut } = useAuth();
-  const session = authClient.useSession();
-  const user = session.data?.user;
-  const pathname = usePathname();
+const ADMIN_ITEMS: SidebarItem[] = [
+  { title: "Admin Overview", url: "/dashboard/admin", icon: ShieldCheck },
+  { title: "Manage Pizzas", url: "/dashboard/admin/pizzas", icon: Pizza },
+  { title: "Orders & Delivery", url: "/dashboard/admin/orders", icon: Clock },
+  { title: "User Management", url: "/dashboard/admin/users", icon: User },
+  { title: "Inventory Stock", url: "/dashboard/admin/inventory", icon: Package },
+  { title: "Payments", url: "/dashboard/admin/payments", icon: Settings },
+  { title: "Reports & Analytics", url: "/dashboard/admin/reports", icon: Home },
+  { title: "System Settings", url: "/dashboard/admin/settings", icon: Settings },
+]
 
-  const SIDEBAR_ITEMS = user?.role === 'ADMIN' ? ADMIN_SIDEBAR_ITEMS : USER_SIDEBAR_ITEMS;
+export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { signOut } = useAuth()
+  const session = authClient.useSession()
+  const user = session.data?.user
+  const pathname = usePathname()
+
+  const items = user?.role === "ADMIN" ? ADMIN_ITEMS : USER_ITEMS
+  const isAdmin = user?.role === "ADMIN"
 
   const handleSignOut = async () => {
-    await signOut();
-  };
+    await signOut()
+  }
 
   return (
-    <aside
-      className={cn(
-        'fixed left-0 top-0 bottom-0 w-64 bg-card border-r border-border z-40 flex flex-col shadow-lg transform transition-transform duration-300 ease-in-out',
-        className
-      )}
+    <Sidebar 
+      collapsible="icon" 
+      className="border-r border-orange-100 dark:border-orange-900/20 bg-white dark:bg-zinc-950"
+      {...props}
     >
-      <div className="flex flex-col h-full">
-        {/* Brand */}
-        <div className="flex items-center gap-2 px-6 py-6 border-b border-border">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            className="text-orange-500"
-          >
-            <path d="M12 2L15 8H9L12 2Z" />
-            <path d="M2 12C2 6.477 6.477 2 12 2S22 6.477 22 12 17.523 22 12 22 2 17.523 2 12ZM12 20C7.582 20 4 16.418 4 12S7.582 4 12 4S20 7.582 20 12S16.418 20 12 20Z" />
-            <path d="M12 14C10.343 14 9 12.657 9 11S10.343 8 12 8S15 9.343 15 11S13.657 14 12 14Z" />
-          </svg>
-          <span className="text-lg font-bold tracking-tight text-foreground">PizzaDash</span>
-        </div>
-
-        {/* Navigation */}
-        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-          {SIDEBAR_ITEMS.map((item) => {
-            const isActive = pathname === item.href;
-            return (
-              <Link
-                key={item.label}
-                href={item.href}
-                className={cn(
-                  'flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition-colors',
-                  isActive
-                    ? 'bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400'
-                    : 'text-foreground/70 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-accent'
-                )}
-              >
-                {item.icon}
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* User section */}
-        <div className="p-4 border-t border-border">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="relative h-10 w-10 rounded-full overflow-hidden bg-muted">
-              {user?.image ? (
-                <img src={user.image} alt={user.name} className="size-full object-cover" />
-              ) : (
-                <div className="size-full flex items-center justify-center bg-primary text-primary-foreground text-sm font-semibold">
-                  {user?.name?.charAt(0)?.toUpperCase() || 'U'}
+      {/* 1. Header Section */}
+      <SidebarHeader className="py-5 " >
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg" asChild className="group hover:bg-orange-50 dark:hover:bg-orange-950/30 data-[state=open]:bg-orange-50 dark:data-[state=open]:bg-orange-950/30 h-fit">
+              <SidebarTrigger className="group-data-[collapsible=icon]:relative group-data-[collapsible=icon]:right-0 absolute right-2 " />
+              <Link href="/"  className="w-full flex">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-red-500 text-white shadow-lg shadow-orange-500/20 transition-transform group-hover:scale-105 shrink-0 mx-auto md:mx-0 group-data-[collapsible=icon]:hidden">
+                  <Pizza className="size-6" />
                 </div>
-              )}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-foreground truncate">
-                {user?.name || 'Customer'}
-              </p>
-              <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
-            </div>
+                <div className="grid flex-1 text-left text-sm leading-tight ml-2 group-data-[collapsible=icon]:hidden">
+                  <span className="truncate font-bold text-lg text-zinc-900 dark:text-zinc-100">
+                    PizzaDash
+                  </span>
+                  <span className="truncate text-xs text-zinc-500 dark:text-zinc-400 font-medium">
+                    {isAdmin ? "Admin Portal" : "Customer Hub"}
+                  </span>
+                </div>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+
+      <Separator  className="group-data-[collapsible=icon]:hidden" />
+
+      {/* 2. Main Navigation */}
+      <SidebarContent className="py-4">
+        <SidebarGroup>
+          <SidebarGroupLabel className="text-xs font-semibold text-orange-600 dark:text-orange-400 uppercase tracking-wider mb-2 group-data-[collapsible=icon]:hidden">
+            Menu
+          </SidebarGroupLabel>
+          
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {items.map((item) => {
+                const isActive = pathname === item.url
+                return (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton 
+                      asChild 
+                      isActive={isActive}
+                      tooltip={item.title}
+                      className={cn(
+                        "h-10 rounded-lg transition-all duration-200",
+                        "group-data-[collapsible=icon]:mx-auto flex items-center justify-center",
+                        isActive 
+                          ? "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300 font-semibold shadow-sm" 
+                          : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                      )}
+                    >
+                      <Link href={item.url} className="flex items-center gap-3 w-full justify-center md:justify-start">
+                        <item.icon className={cn("size-5 shrink-0", isActive && "text-orange-600 dark:text-orange-400")} />
+                        <span className="group-data-[collapsible=icon]:hidden">{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+
+      {/* 3. Footer Section */}
+      <SidebarFooter className="pb-6">
+        <div 
+          className={cn(
+            "flex items-center gap-3 p-1 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 transition-all duration-200",
+            "group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-fit group-data-[collapsible=icon]:mx-auto"
+          )}
+        >
+          <Avatar className="size-9 group-data-[collapsible=icon]:size-6 rounded-lg border-2 border-white dark:border-zinc-800 shadow-sm shrink-0">
+            <AvatarImage src={user?.image || ""} alt={user?.name} />
+            <AvatarFallback className="rounded-lg bg-orange-100 text-orange-600 font-bold">
+              {user?.name?.charAt(0)?.toUpperCase() || "U"}
+            </AvatarFallback>
+          </Avatar>
+          <div className="grid flex-1 text-left text-sm leading-tight overflow-hidden group-data-[collapsible=icon]:hidden">
+            <span className="truncate font-semibold text-zinc-900 dark:text-zinc-100">
+              {user?.name || "Guest User"}
+            </span>
+            <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              {user?.email}
+            </span>
           </div>
 
-          <Button
-            variant="outline"
+          <button 
             onClick={handleSignOut}
-            className="w-full py-2.5 text-sm"
-            disabled={false}
+            className={cn(
+              "p-2 rounded-lg hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400 transition-colors",
+              "group-data-[collapsible=icon]:hidden"
+            )}
+            title="Sign Out"
           >
-            <LogOut className="h-4 w-4 mr-2" /> Sign Out
-          </Button>
+            <LogOut className="size-4" />
+          </button>
         </div>
-      </div>
-    </aside>
-  );
+      </SidebarFooter>
+      
+      <SidebarRail />
+    </Sidebar>
+  )
 }
