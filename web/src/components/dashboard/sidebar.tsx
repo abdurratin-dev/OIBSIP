@@ -11,12 +11,13 @@ import {
   Bell,
   Settings,
   LogOut,
-  ChevronLeft,
+  Package,
 } from 'lucide-react';
 import { useAuth } from '@/components/auth-provider';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { authClient } from '@/lib/auth-client';
 
 interface SidebarItem {
   href: string;
@@ -24,25 +25,41 @@ interface SidebarItem {
   icon: React.ReactNode;
 }
 
-const SIDEBAR_ITEMS: SidebarItem[] = [
-  { href: '/dashboard', label: 'Overview', icon: <Home className="h-5 w-5" /> },
-  { href: '/dashboard/pizzas', label: 'Browse Pizzas', icon: <Pizza className="h-5 w-5" /> },
-  { href: '/dashboard/custom-pizza', label: 'Custom Pizza', icon: <Utensils className="h-5 w-5" /> },
-  { href: '/dashboard/orders', label: 'My Orders', icon: <Clock className="h-5 w-5" /> },
-  { href: '/dashboard/profile', label: 'My Profile', icon: <User className="h-5 w-5" /> },
-  { href: '/dashboard/addresses', label: 'Addresses', icon: <MapPin className="h-5 w-5" /> },
-  { href: '/dashboard/notifications', label: 'Notifications', icon: <Bell className="h-5 w-5" /> },
-  { href: '/dashboard/settings', label: 'Settings', icon: <Settings className="h-5 w-5" /> },
+const USER_SIDEBAR_ITEMS: SidebarItem[] = [
+  { href: '/dashboard/user', label: 'Overview', icon: <Home className="h-5 w-5" /> },
+  { href: '/dashboard/user/pizzas', label: 'Browse Pizzas', icon: <Pizza className="h-5 w-5" /> },
+  { href: '/dashboard/user/custom-pizza', label: 'Custom Pizza', icon: <Utensils className="h-5 w-5" /> },
+  { href: '/dashboard/user/orders', label: 'My Orders', icon: <Clock className="h-5 w-5" /> },
+  { href: '/dashboard/user/profile', label: 'My Profile', icon: <User className="h-5 w-5" /> },
+  { href: '/dashboard/user/addresses', label: 'Addresses', icon: <MapPin className="h-5 w-5" /> },
+  { href: '/dashboard/user/notifications', label: 'Notifications', icon: <Bell className="h-5 w-5" /> },
+  { href: '/dashboard/user/settings', label: 'Settings', icon: <Settings className="h-5 w-5" /> },
 ];
 
+const ADMIN_SIDEBAR_ITEMS: SidebarItem[] = [
+  {href : '/dashboard/admin', label : 'Overview', icon : <Home className="h-5 w-5" />},
+  {href : '/dashboard/admin/pizzas', label : 'Manage Pizzas', icon : <Pizza className="h-5 w-5" />},
+  {href : '/dashboard/admin/orders', label : 'Manage Orders', icon : <Clock className="h-5 w-5" />},
+  {href : '/dashboard/admin/users', label : 'Manage Users', icon : <User className="h-5 w-5" />},
+  {href : '/dashboard/admin/notifications', label : 'Notifications', icon : <Bell className="h-5 w-5" />},
+  {href : '/dashboard/admin/inventory', label : 'Inventory', icon : <Package className="h-5 w-5" />},
+  {href : '/dashboard/admin/payments', label : 'Payments', icon : <Settings className="h-5 w-5" />},
+  {href : '/dashboard/admin/reports', label : 'Reports', icon : <Settings className="h-5 w-5" />},
+  {href : '/dashboard/admin/stock-alerts', label : 'Stock Alerts', icon : <Settings className="h-5 w-5" />},
+  {href : '/dashboard/admin/settings', label : 'Settings', icon : <Settings className="h-5 w-5" />},
+]
 interface SidebarProps {
   onClose?: () => void;
   className?: string;
 }
 
 export function Sidebar({ onClose, className }: SidebarProps) {
-  const { user, signOut } = useAuth();
+  const { signOut } = useAuth();
+  const session = authClient.useSession();
+  const user = session.data?.user;
   const pathname = usePathname();
+
+  const SIDEBAR_ITEMS = user?.role === 'ADMIN' ? ADMIN_SIDEBAR_ITEMS : USER_SIDEBAR_ITEMS;
 
   const handleSignOut = async () => {
     await signOut();
