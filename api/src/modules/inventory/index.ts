@@ -1,6 +1,8 @@
 /**
  * Inventory module — Stock tracking and inventory management.
- * Placeholder — implementation in a later step.
  */
 
-export {};
+import inventoryRoutes from "./inventory.routes.js";
+
+export { inventoryRoutes };
+export default inventoryRoutes;

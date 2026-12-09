@@ -35,7 +35,6 @@ export function DashboardHeader({
           className
         )}
       >
-        <SidebarTrigger />
         <div className="flex flex-col gap-1">
           <h1 className="text-lg font-semibold text-foreground">{title}</h1>
           {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
@@ -43,12 +42,6 @@ export function DashboardHeader({
 
         <div className="flex items-center gap-3">
           <div className="relative hidden sm:flex">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <input
-              type="search"
-              placeholder="Search..."
-              className="pl-9 pr-3 py-1.5 rounded-full border border-input bg-input/50 text-sm focus:outline-none focus:ring-1 focus:ring-primary transition-colors w-48"
-            />
           </div>
           <button
             className="relative p-2 text-muted-foreground hover:text-foreground transition-colors"

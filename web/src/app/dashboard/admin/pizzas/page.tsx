@@ -75,12 +75,6 @@ export default function AdminPizzasPage() {
     },
   ] as const;
 
-  const handleSave = (data: unknown) => {
-    // Placeholder — connect to backend API
-    console.log('Save pizza data:', data);
-    setOpenForm(false);
-    setEditingPizza(null);
-  };
 
   const handleDelete = () => {
     // Placeholder — connect to backend API
@@ -170,7 +164,6 @@ export default function AdminPizzasPage() {
       <FormDialog
         open={openForm}
         onClose={() => setOpenForm(false)}
-        onSubmit={handleSave}
         title={editingPizza ? 'Edit Pizza' : 'Add New Pizza'}
         submitLabel={editingPizza ? 'Update Pizza' : 'Create Pizza'}
         loading={false}

@@ -1,6 +1,8 @@
 /**
  * Payment module — SSLCOMMERZ payment processing.
- * Placeholder — implementation in a later step.
  */
 
-export {};
+import paymentRoutes from "./payment.routes.js";
+
+export { paymentRoutes };
+export default paymentRoutes;

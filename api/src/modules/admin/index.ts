@@ -1,6 +1,8 @@
 /**
  * Admin module — Administrative operations dashboard.
- * Placeholder — implementation in a later step.
  */
 
-export {};
+import adminRoutes from "./admin.routes.js";
+
+export { adminRoutes };
+export default adminRoutes;

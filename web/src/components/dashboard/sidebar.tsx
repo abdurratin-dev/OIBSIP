@@ -134,7 +134,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                           : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
                       )}
                     >
-                      <Link href={item.url} className="flex items-center gap-3 w-full justify-center md:justify-start">
+                      <Link href={item.url} className="flex items-center gap-3 w-full h-fit justify-center md:justify-start">
                         <item.icon className={cn("size-5 shrink-0", isActive && "text-orange-600 dark:text-orange-400")} />
                         <span className="group-data-[collapsible=icon]:hidden">{item.title}</span>
                       </Link>

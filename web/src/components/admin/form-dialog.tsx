@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils';
 interface FormDialogProps<T> {
   open: boolean;
   onClose: () => void;
-  onSubmit: (data: T) => void | Promise<void>;
   title: string;
   submitLabel?: string;
   initialData?: Partial<T>;
@@ -26,7 +25,6 @@ interface FormDialogProps<T> {
 export function FormDialog<T>({
   open,
   onClose,
-  onSubmit,
   title,
   submitLabel = 'Save',
   initialData = {} as Partial<T>,
@@ -45,7 +43,6 @@ export function FormDialog<T>({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await onSubmit(formData);
   };
 
   if (!open) return null;

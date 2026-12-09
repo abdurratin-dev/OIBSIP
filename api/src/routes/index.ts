@@ -1,10 +1,17 @@
 /**
  * Route aggregator.
  * Mounts all route modules under the central API router.
- * Individual module routes will be registered here in later steps.
+ * Individual module routes are registered here under the API version prefix.
  */
 
 import { Router } from "express";
+import { authRoutes } from "../modules/auth/index.js";
+import { userRoutes } from "../modules/user/index.js";
+import { inventoryRoutes } from "../modules/inventory/index.js";
+import { paymentRoutes } from "../modules/payment/index.js";
+import { adminRoutes } from "../modules/admin/index.js";
+import pizzaRoutes from "../modules/pizza/pizza.routes.ts";
+import orderRoutes from "../modules/order/order.routes.ts";
 
 const router = Router();
 
@@ -16,9 +23,13 @@ router.get("/health", (_req, res) => {
   });
 });
 
-// Module routes will be mounted here as they are implemented:
-// router.use("/users", userRoutes);
-// router.use("/pizza", pizzaRoutes);
-// etc.
+// Mount module routers
+router.use("/auth", authRoutes);
+router.use("/users", userRoutes);
+router.use("/pizza", pizzaRoutes);
+router.use("/inventory", inventoryRoutes);
+router.use("/orders", orderRoutes);
+router.use("/payments", paymentRoutes);
+router.use("/admin", adminRoutes);
 
 export default router;
