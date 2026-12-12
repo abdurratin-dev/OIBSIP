@@ -16,6 +16,7 @@ import {
   updateOrderStatusController,
 } from "./order.controller.js";
 import { config } from "../../config/index.ts";
+// @ts-ignore - sslcommerz-lts has no type declarations
 import SSLCommerzPayment from "sslcommerz-lts";
 import Order from "./order.model.ts";
 
@@ -25,7 +26,7 @@ const store_id = config.storeId;
 const store_passwd = config.storePass;
 const is_live = false; //true for live, false for sandbox
 
-const sslcz = new SSLCommerzPayment(store_id, store_passwd, is_live);
+const sslcz = new (SSLCommerzPayment as any)(store_id, store_passwd, is_live);
 
 /**
  * POST /api/orders — Place a new order (USER only).
@@ -82,6 +83,7 @@ orderRoutes.post(
       ship_postcode: 1000,
       ship_country: "Bangladesh",
     };
+    // @ts-ignore - sslcz.init callback return type
     sslcz.init(data).then((apiResponse: any) => {
       // Redirect the user to payment gateway
       let GatewayPageURL = apiResponse.GatewayPageURL;

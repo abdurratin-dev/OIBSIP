@@ -4,26 +4,102 @@
  * Does NOT manage stock levels — that is the inventory module's responsibility.
  */
 
-import { Request, Response } from "express";
 import { PizzaVariety } from "./pizza.model.js";
+import { AppError } from "../../shared/errors/index.js";
+
+/**
+ * Create a new pizza variety (admin only).
+ */
+export async function createPizzaService(data: {
+  name: string;
+  description?: string;
+  category: string;
+  price: number;
+  isAvailable?: boolean;
+}): Promise<{
+  id: string;
+  name: string;
+  description?: string;
+  category: string;
+  price: number;
+  isAvailable: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}> {
+  const existing = await PizzaVariety.findOne({ name: data.name }).lean();
+  if (existing) {
+    throw new AppError("Pizza with this name already exists", 409, "DUPLICATE_PIZZA");
+  }
+
+  const pizza = new PizzaVariety({
+    name: data.name.trim(),
+    description: data.description?.trim(),
+    category: data.category.trim(),
+    price: data.price,
+    isAvailable: data.isAvailable ?? true,
+  });
+
+  const saved = await pizza.save();
+
+  return {
+    id: saved._id.toString(),
+    name: saved.name,
+    description: saved.description,
+    category: saved.category,
+    price: saved.price,
+    isAvailable: saved.isAvailable,
+    createdAt: saved.createdAt,
+    updatedAt: saved.updatedAt,
+  };
+}
 
 /**
  * List all available pizza varieties.
  */
-export async function createPizzaService(req : Request){
-  const body = req.body;
-  const createPizza = await PizzaVariety.create(body);
-  return createPizza
+export async function listPizzaVarietiesService(): Promise<Array<{
+  id: string;
+  name: string;
+  description?: string;
+  price: number;
+  isAvailable: boolean;
+}>> {
+  const varieties = await PizzaVariety.find().sort({ name: 1 }).lean();
+  return varieties.map((v) => ({
+    id: v._id.toString(),
+    name: v.name,
+    description: v.description,
+    price: v.price,
+    isAvailable: v.isAvailable,
+  }));
 }
 
 /**
  * Get a single pizza variety by ID.
  */
-export async function getPizzaVarietyByService(
-){
-  const variety = await PizzaVariety.find();
+export async function getPizzaVarietyByIdService(
+  id: string
+): Promise<{
+  id: string;
+  name: string;
+  description?: string;
+  category: string;
+  price: number;
+  isAvailable: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+} | null> {
+  const variety = await PizzaVariety.findById(id).lean();
   if (!variety) {
     return null;
   }
-  return variety
+  return {
+    id: variety._id.toString(),
+    name: variety.name,
+    description: variety.description,
+    category: variety.category,
+    price: variety.price,
+    isAvailable: variety.isAvailable,
+    createdAt: variety.createdAt,
+    updatedAt: variety.updatedAt,
+  };
 }

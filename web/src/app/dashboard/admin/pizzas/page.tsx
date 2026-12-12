@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Search, Plus, Edit2, Trash2 } from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '@/components/auth-provider';
 import AdminLayout from '@/components/admin/layout';
 import AdminHeader from '@/components/admin/header';
@@ -18,13 +18,27 @@ import { MOCK_ADMIN_PIZZAS, type PizzaManagementItem } from '@/lib/mock-data';
 // Temporary mock data — replace with real API calls when backend is ready.
 // ---------------------------------------------------------------------------
 
+interface CreatePizzaData {
+  name: string;
+  category: string;
+  price: number;
+  description: string;
+  isAvailable: boolean;
+}
+
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+
 export default function AdminPizzasPage() {
-  const { user } = useAuth();
+  const { user, jwtToken } = useAuth();
   const [search, setSearch] = useState('');
   const [openForm, setOpenForm] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
   const [editingPizza, setEditingPizza] = useState<PizzaManagementItem | null>(null);
   const [deletingPizzaId, setDeletingPizzaId] = useState<string | null>(null);
+  const [isCreating, setIsCreating] = useState(false);
+  const [createError, setCreateError] = useState<string | null>(null);
+  const [createSuccess, setCreateSuccess] = useState<string | null>(null);
 
   const filteredPizzas = MOCK_ADMIN_PIZZAS.filter((p) =>
     p.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -75,11 +89,59 @@ export default function AdminPizzasPage() {
     },
   ] as const;
 
-
   const handleDelete = () => {
     // Placeholder — connect to backend API
     setOpenDelete(false);
     setDeletingPizzaId(null);
+  };
+
+  const handleCreatePizza = async (data: CreatePizzaData) => {
+    setIsCreating(true);
+    setCreateError(null);
+    setCreateSuccess(null);
+
+    try {
+      // const token = jwtToken;
+      // if (!token) {
+      //   throw new Error('No authentication token available. Please sign in again.');
+      // }
+
+      const response = await fetch(`http://localhost:5000/api/v1/pizza`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          // Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          name: data.name.trim(),
+          description: data.description.trim() || null,
+          category: data.category,
+          price: Number(data.price),
+          isAvailable: true,
+        }),
+      });
+
+      const result = await response.json();
+
+      console.log(result);
+
+      if (!response.ok) {
+        throw new Error(
+          result.error?.message || `Failed to create pizza (${response.status})`
+        );
+      }
+
+      setCreateSuccess('Pizza created successfully!');
+      setOpenForm(false);
+      setEditingPizza(null);
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : 'An unexpected error occurred.';
+      setCreateError(message);
+      console.error('Pizza creation failed:', err);
+    } finally {
+      setIsCreating(false);
+    }
   };
 
   const formFields = [
@@ -116,6 +178,17 @@ export default function AdminPizzasPage() {
       type: 'textarea' as const,
       placeholder: 'Describe the pizza',
     },
+    {
+      key: 'isAvailable' as const,
+      label: 'Available',
+      type: 'select' as const,
+      placeholder: 'Select availability',
+      options: [
+        { label: 'Yes', value: 'true' },
+        { label: 'No', value: 'false' },
+      ],
+      required: true,
+    },
   ];
 
   return (
@@ -140,13 +213,56 @@ export default function AdminPizzasPage() {
         <Button
           onClick={() => {
             setEditingPizza(null);
+            setCreateError(null);
+            setCreateSuccess(null);
             setOpenForm(true);
           }}
           className="flex items-center gap-2 bg-orange-500 text-white hover:bg-orange-600 transition-colors"
+          disabled={isCreating}
         >
-          <Plus className="h-4 w-4" /> Add Pizza
+          {isCreating ? (
+            <>
+              <Plus className="h-4 w-4 animate-spin" /> Creating...
+            </>
+          ) : (
+            <>
+              <Plus className="h-4 w-4" /> Add Pizza
+            </>
+          )}
         </Button>
       </div>
+
+      {/* Create success/error messages */}
+      {createSuccess && (
+        <div className="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-900/10 p-4">
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+            <div>
+              <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+                Pizza Created
+              </p>
+              <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-0.5">
+                {createSuccess}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+      {createError && (
+        <div className="rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-900/10 p-4">
+          <div className="flex items-start gap-3">
+            <AlertCircle className="h-5 w-5 text-rose-600 dark:text-rose-400 flex-shrink-0" />
+            <div>
+              <p className="text-sm font-semibold text-rose-800 dark:text-rose-300">
+                Creation Failed
+              </p>
+              <p className="text-xs text-rose-600 dark:text-rose-400 mt-0.5">
+                {createError}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Pizza Table */}
       <DataTable
@@ -164,9 +280,10 @@ export default function AdminPizzasPage() {
       <FormDialog
         open={openForm}
         onClose={() => setOpenForm(false)}
+        onSubmit={handleCreatePizza}
         title={editingPizza ? 'Edit Pizza' : 'Add New Pizza'}
         submitLabel={editingPizza ? 'Update Pizza' : 'Create Pizza'}
-        loading={false}
+        loading={isCreating}
         fields={formFields as any}
       />
 
