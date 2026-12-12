@@ -4,40 +4,87 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-const reorderItems = [
-  {
-    image:
-      'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80',
-    title: 'Classic Peporoni (Large)',
-    subtitle: '2 items',
-    price: '$16.50',
-  },
-  {
-    image:
-      'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=300&q=80',
-    title: 'Veggie Supreme (Medium)',
-    subtitle: '1 item',
-    price: '$13.00',
-  },
-  {
-    image:
-      'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=300&q=80',
-    title: 'Cheesy Stuffed Crust',
-    subtitle: '1 item',
-    price: '$18.00',
-  },
-];
+interface PizzaVariety {
+  _id: string;
+  name: string;
+  description?: string;
+  category: string;
+  price: number;
+  isAvailable: boolean;
+}
+
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+
+const categoryColors: Record<string, string> = {
+  classic: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300',
+  vegetarian: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300',
+  meat: 'bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-300',
+  premium: 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300',
+};
 
 export function DealsSection() {
-  const [deals,setDeals] = useState([])
-  useEffect(()=>{
-    const getData = async()=>{
-      const res = await fetch('http://localhost:5000/api/v1/pizza')
-      const data = await res.json();
-      setDeals(data.data)
-    }
-    getData()
-  },[])
+  const [deals, setDeals] = useState<PizzaVariety[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const getData = async () => {
+      try {
+        setLoading(true);
+        const res = await fetch(`${API_BASE_URL}/api/v1/pizza/varieties`, {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+        const data = await res.json();
+        if (data.success) {
+          setDeals(data.data);
+        }
+      } catch (err) {
+        console.error('Failed to load deals:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    getData();
+  }, []);
+
+  const reorderItems = [
+    {
+      image:
+        'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80',
+      title: 'Classic Pepperoni (Large)',
+      subtitle: '2 items',
+      price: '$16.50',
+    },
+    {
+      image:
+        'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=300&q=80',
+      title: 'Veggie Supreme (Medium)',
+      subtitle: '1 item',
+      price: '$13.00',
+    },
+    {
+      image:
+        'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=300&q=80',
+      title: 'Cheesy Stuffed Crust',
+      subtitle: '1 item',
+      price: '$18.00',
+    },
+  ];
+
+  if (loading) {
+    return (
+      <section className="bg-white dark:bg-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="flex items-center justify-center py-12">
+            <div className="h-8 w-8 rounded-full border-2 border-border border-t-primary animate-spin" />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="bg-white dark:bg-black">
       {/* Today's Hot Deals */}
@@ -59,36 +106,42 @@ export function DealsSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {deals.map((deal) => (
-            <Link href={`/deals/${deal._id}`}>
-            <div
-              key={deal._id}
-              className="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-sm border border-zinc-100 dark:border-zinc-800 transition-all hover:shadow-md"
-            >
-              <div className="relative h-48 overflow-hidden">
-                <Image
-                  src={deal.image}
-                  alt={deal.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover"
-                  priority={deal === deals[0]}
-                />
-                <span
-                  className={`absolute top-3 left-3 px-2 py-1 rounded text-[11px] font-bold text-white ${deal.badgeColor}`}
-                >
-                  {deal.name}
-                </span>
+            <Link href={`/deals/${deal._id}`} key={deal._id}>
+              <div
+                className="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-sm border border-zinc-100 dark:border-zinc-800 transition-all hover:shadow-md"
+              >
+                <div className="relative h-48 overflow-hidden">
+                  <Image
+                    src={`https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80`}
+                    alt={deal.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover"
+                    priority={deal === deals[0]}
+                  />
+                  <span
+                    className={`absolute top-3 left-3 px-2 py-1 rounded text-[11px] font-bold text-white ${categoryColors[deal.category] || categoryColors.classic}`}
+                  >
+                    {deal.category}
+                  </span>
+                  {!deal.isAvailable && (
+                    <span className="absolute top-3 right-3 px-2 py-1 rounded bg-zinc-500 text-white text-[10px] font-bold">
+                      Unavailable
+                    </span>
+                  )}
+                </div>
+                <div className="p-4">
+                  <h3 className="font-semibold text-zinc-900 dark:text-white">{deal.name}</h3>
+                  {deal.description && (
+                    <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+                      {deal.description}
+                    </p>
+                  )}
+                  <p className="mt-3 text-xl font-bold text-red-600 dark:text-red-400">
+                    ${deal.price.toFixed(2)}
+                  </p>
+                </div>
               </div>
-              <div className="p-4">
-                <h3 className="font-semibold text-zinc-900 dark:text-white">{deal.title}</h3>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-                  {deal.description}
-                </p>
-                <p className="mt-3 text-xl font-bold text-red-600 dark:text-red-400">
-                  {deal.price}
-                </p>
-              </div>
-            </div>
             </Link>
           ))}
         </div>
