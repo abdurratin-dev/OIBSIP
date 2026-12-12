@@ -12,6 +12,7 @@ import { paymentRoutes } from "../modules/payment/index.js";
 import { adminRoutes } from "../modules/admin/index.js";
 import pizzaRoutes from "../modules/pizza/pizza.routes.ts";
 import orderRoutes from "../modules/order/order.routes.ts";
+import chatRoute from "../modules/ai/index.ts";
 
 const router = Router();
 
@@ -31,5 +32,6 @@ router.use("/inventory", inventoryRoutes);
 router.use("/orders", orderRoutes);
 router.use("/payments", paymentRoutes);
 router.use("/admin", adminRoutes);
+router.use('/chatbot', chatRoute)
 
 export default router;

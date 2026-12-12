@@ -33,7 +33,6 @@ export async function connectDB(): Promise<void> {
     throw error;
   }
 }
-
 /**
  * Disconnect from MongoDB.
  */
