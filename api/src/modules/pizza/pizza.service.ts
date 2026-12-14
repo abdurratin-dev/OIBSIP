@@ -72,17 +72,32 @@ export async function listPizzaVarietiesService() {
   //   {$skip : 1}
   // ];
   const pipline = [
+    // {
+    //   $group: {
+    //     _id: "$category",
+    //     totalPizza: { $sum: 1 },
+    //     userCount: { $addToSet: "$userId" },
+    //   },
+    // },
+    // {
+    //   $project: {
+    //     totalPizza: 1,
+    //     userCount: { $size: "$userCount" },
+    //   },
+    // },
     {
-      $group: {
-        _id: "$category",
-        totalPizza: { $sum: 1 },
-        userCount: { $addToSet: "$userId" },
+      $addFields: {
+        userObjectId: {
+          $toObjectId: "$userId",
+        },
       },
     },
     {
-      $project: {
-        totalPizza: 1,
-        userCount: { $size: "$userCount" },
+      $lookup: {
+        from: "user",
+        localField: "userObjectId",
+        foreignField: "_id",
+        as: "user",
       },
     },
   ];
