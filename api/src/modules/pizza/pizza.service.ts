@@ -38,6 +38,7 @@ export async function createPizzaService(data: {
   const pizza = new PizzaVariety({
     name: data.name.trim(),
     description: data.description?.trim(),
+    userId: data.userId,
     category: data.category.trim(),
     price: data.price,
     isAvailable: data.isAvailable ?? true,
@@ -69,13 +70,22 @@ export async function listPizzaVarietiesService() {
   //   {$sort : {createdAt : -1}},
   //   {$limit : 2},
   //   {$skip : 1}
-  // ]; 
-   const pipline = [
-    // {$group : {
-    //   _id : '$category',
-    //   totalPizza : {$sum : 1}
-    // }}
-   ]
+  // ];
+  const pipline = [
+    {
+      $group: {
+        _id: "$category",
+        totalPizza: { $sum: 1 },
+        userCount: { $addToSet: "$userId" },
+      },
+    },
+    {
+      $project: {
+        totalPizza: 1,
+        userCount: { $size: "$userCount" },
+      },
+    },
+  ];
   const varieties = await PizzaVariety.aggregate(pipline).sort({ name: 1 });
   return varieties;
 }

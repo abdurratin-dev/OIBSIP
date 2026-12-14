@@ -9,6 +9,7 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 export interface PizzaVarietyDoc extends Document {
   name: string;
   description?: string;
+  userId : string
   category : string
   price: number;
   isAvailable: boolean;
@@ -20,6 +21,7 @@ const PizzaVarietySchema = new Schema<PizzaVarietyDoc>(
   {
     name: { type: String, required: true, unique: true, trim: true, maxLength: 100 },
     description: { type: String, trim: true, maxLength: 500 },
+    userId : {type : String, required : true},
     category : {type : String, required : true,},
     price: { type: Number, required: true, min: 0 },
     isAvailable: { type: Boolean, default: true, required: true },

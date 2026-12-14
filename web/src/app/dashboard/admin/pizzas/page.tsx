@@ -12,6 +12,7 @@ import { StatusBadge } from '@/components/dashboard/status-badge';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
 import { MOCK_ADMIN_PIZZAS, type PizzaManagementItem } from '@/lib/mock-data';
+import { authClient } from '@/lib/auth-client';
 
 // ---------------------------------------------------------------------------
 // Admin Pizza Management
@@ -30,7 +31,6 @@ const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
 export default function AdminPizzasPage() {
-  const { user, jwtToken } = useAuth();
   const [search, setSearch] = useState('');
   const [openForm, setOpenForm] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
@@ -39,6 +39,10 @@ export default function AdminPizzasPage() {
   const [isCreating, setIsCreating] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
   const [createSuccess, setCreateSuccess] = useState<string | null>(null);
+
+  const {data : session ,error} = authClient.useSession();
+  const user = session?.user;
+ 
 
   const filteredPizzas = MOCK_ADMIN_PIZZAS.filter((p) =>
     p.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -105,7 +109,7 @@ export default function AdminPizzasPage() {
       // if (!token) {
       //   throw new Error('No authentication token available. Please sign in again.');
       // }
-
+      console.log(user?.id);
       const response = await fetch(`http://localhost:5000/api/v1/pizza`, {
         method: 'POST',
         headers: {
@@ -114,6 +118,7 @@ export default function AdminPizzasPage() {
         },
         body: JSON.stringify({
           name: data.name.trim(),
+          userId : user?.id,
           description: data.description.trim() || null,
           category: data.category,
           price: Number(data.price),
