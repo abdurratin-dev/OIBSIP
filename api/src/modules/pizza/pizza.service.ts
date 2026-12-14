@@ -28,7 +28,11 @@ export async function createPizzaService(data: {
 }> {
   const existing = await PizzaVariety.findOne({ name: data.name }).lean();
   if (existing) {
-    throw new AppError("Pizza with this name already exists", 409, "DUPLICATE_PIZZA");
+    throw new AppError(
+      "Pizza with this name already exists",
+      409,
+      "DUPLICATE_PIZZA",
+    );
   }
 
   const pizza = new PizzaVariety({
@@ -56,29 +60,30 @@ export async function createPizzaService(data: {
 /**
  * List all available pizza varieties.
  */
-export async function listPizzaVarietiesService(): Promise<Array<{
-  id: string;
-  name: string;
-  description?: string;
-  price: number;
-  isAvailable: boolean;
-}>> {
-  const varieties = await PizzaVariety.find().sort({ name: 1 }).lean();
-  return varieties.map((v) => ({
-    id: v._id.toString(),
-    name: v.name,
-    description: v.description,
-    price: v.price,
-    isAvailable: v.isAvailable,
-  }));
+export async function listPizzaVarietiesService() {
+  // const pipline = [
+  //   {$project : {name : 1,
+  //     category : 1,
+  //     createdAt : 1
+  //   }},
+  //   {$sort : {createdAt : -1}},
+  //   {$limit : 2},
+  //   {$skip : 1}
+  // ]; 
+   const pipline = [
+    // {$group : {
+    //   _id : '$category',
+    //   totalPizza : {$sum : 1}
+    // }}
+   ]
+  const varieties = await PizzaVariety.aggregate(pipline).sort({ name: 1 });
+  return varieties;
 }
 
 /**
  * Get a single pizza variety by ID.
  */
-export async function getPizzaVarietyByIdService(
-  id: string
-): Promise<{
+export async function getPizzaVarietyByIdService(id: string): Promise<{
   id: string;
   name: string;
   description?: string;
