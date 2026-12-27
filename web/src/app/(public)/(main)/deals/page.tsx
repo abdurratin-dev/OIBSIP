@@ -113,8 +113,8 @@ export default function DealsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {pizzas.map((pizza) => (
             <Link
-              key={pizza.id}
-              href={`/deals/${pizza.id}`}
+              key={pizza._id}
+              href={`/deals/${pizza._id}`}
               className="block"
             >
               <div

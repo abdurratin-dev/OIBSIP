@@ -1,53 +1,71 @@
-'use client';
+"use client";
 
-import { useTheme } from 'next-themes';
-
-const sun = (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <circle cx="12" cy="12" r="5" />
-    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-  </svg>
-);
-
-const moon = (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79" />
-  </svg>
-);
+import { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Prevent hydration mismatch
+  if (!mounted) {
+    return (
+      <button
+        type="button"
+        aria-label="Toggle theme"
+        disabled
+        className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground opacity-70"
+      >
+        <Sun size={19} />
+      </button>
+    );
+  }
+
+  const isDark = resolvedTheme === "dark";
 
   return (
     <button
-      onClick={() => {
-        const next = theme === 'light' ? 'dark' : 'light';
-        setTheme(next);
-      }}
-      aria-label="Toggle theme"
-      className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors"
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+      title={`Switch to ${isDark ? "light" : "dark"} mode`}
+      className="
+        group relative flex h-10 w-10 items-center justify-center
+        overflow-hidden rounded-xl
+        border border-border
+        bg-card text-foreground
+        shadow-sm
+        transition-all duration-300
+        hover:border-primary/50
+        hover:bg-primary/10
+        hover:shadow-md
+        active:scale-95
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-primary
+        focus-visible:ring-offset-2
+      "
     >
-      {theme === 'dark' ? sun : moon}
+      <span className="relative flex items-center justify-center">
+        {isDark ? (
+          <Sun
+            size={19}
+            strokeWidth={2}
+            className="rotate-0 scale-100 text-amber-500 transition-all duration-300 group-hover:rotate-45"
+          />
+        ) : (
+          <Moon
+            size={19}
+            strokeWidth={2}
+            className="rotate-0 scale-100 text-primary transition-all duration-300 group-hover:-rotate-12"
+          />
+        )}
+      </span>
     </button>
   );
 }

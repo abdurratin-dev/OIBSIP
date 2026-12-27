@@ -1,9 +1,9 @@
 import { betterAuth } from "better-auth";
 import { jwt } from "better-auth/plugins/jwt";
-import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { clientPromise } from "./lib/db";
 
-const client = new MongoClient(process.env.MONGODB_URI as string);
+const client = await clientPromise;
 const db = client.db("PizzaDash");
 
 export const auth = betterAuth({
