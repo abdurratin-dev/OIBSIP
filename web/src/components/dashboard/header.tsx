@@ -35,6 +35,10 @@ export function DashboardHeader({
           className
         )}
       >
+        <div className='flex items-center md:hidden'>
+
+        <SidebarTrigger />
+        </div>
         <div className="flex flex-col gap-1">
           <h1 className="text-lg font-semibold text-foreground">{title}</h1>
           {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}

@@ -12,7 +12,6 @@ import {
   Package,
 } from 'lucide-react';
 import { useAuth } from '@/components/auth-provider';
-import AdminLayout from '@/components/admin/layout';
 import { StatCard } from '@/components/dashboard/stat-card';
 import { StatusBadge } from '@/components/dashboard/status-badge';
 import { EmptyState } from '@/components/dashboard/empty-state';
