@@ -9,7 +9,7 @@ import { EmptyState } from '@/components/dashboard/empty-state';
 import { LoadingState } from '@/components/dashboard/loading-state';
 import { StatusBadge } from '@/components/dashboard/status-badge';
 import { cn } from '@/lib/utils';
-import { MOCK_ORDERS, type Order as OrderType } from '@/lib/mock-data';
+import { MOCK_ORDERS, type Order as OrderType } from '@/lib/types';
 
 // ---------------------------------------------------------------------------
 // My Orders Page

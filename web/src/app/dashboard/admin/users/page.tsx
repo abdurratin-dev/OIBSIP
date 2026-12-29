@@ -8,7 +8,7 @@ import AdminHeader from '@/components/admin/header';
 import { DataTable } from '@/components/admin/data-table';
 import { StatusBadge } from '@/components/dashboard/status-badge';
 import { formatCurrency } from '@/lib/utils';
-import { MOCK_ADMIN_CUSTOMERS, type Customer } from '@/lib/mock-data';
+import { MOCK_ADMIN_CUSTOMERS, type Customer } from '@/lib/types';
 
 // ---------------------------------------------------------------------------
 // Admin Customer Management

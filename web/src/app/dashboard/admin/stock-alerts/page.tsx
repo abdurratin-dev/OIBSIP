@@ -10,7 +10,7 @@ import { StatusBadge } from '@/components/dashboard/status-badge';
 import { EmptyState } from '@/components/dashboard/empty-state';
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/lib/utils';
-import { MOCK_ADMIN_INVENTORY, MOCK_ADMIN_NOTIFICATIONS, type InventoryItem } from '@/lib/mock-data';
+import { MOCK_ADMIN_INVENTORY, MOCK_ADMIN_NOTIFICATIONS, type InventoryItem } from '@/lib/types';
 
 // ---------------------------------------------------------------------------
 // Admin Stock Alerts

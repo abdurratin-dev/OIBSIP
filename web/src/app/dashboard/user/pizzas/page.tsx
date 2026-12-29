@@ -10,7 +10,7 @@ import { LoadingState } from '@/components/dashboard/loading-state';
 import { StatusBadge } from '@/components/dashboard/status-badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { MOCK_PIZZAS, type Pizza as PizzaType } from '@/lib/mock-data';
+import { MOCK_PIZZAS, type Pizza as PizzaType } from '@/lib/types';
 
 // ---------------------------------------------------------------------------
 // Browse Pizzas Page

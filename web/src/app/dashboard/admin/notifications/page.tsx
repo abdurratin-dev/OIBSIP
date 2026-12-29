@@ -7,7 +7,7 @@ import AdminLayout from '@/components/admin/layout';
 import AdminHeader from '@/components/admin/header';
 import { EmptyState } from '@/components/dashboard/empty-state';
 import { cn } from '@/lib/utils';
-import { MOCK_ADMIN_NOTIFICATIONS, type AdminNotification } from '@/lib/mock-data';
+import { MOCK_ADMIN_NOTIFICATIONS, type AdminNotification } from '@/lib/types';
 
 // ---------------------------------------------------------------------------
 // Admin Notifications

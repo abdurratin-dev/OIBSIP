@@ -5,7 +5,7 @@ import { ChevronRight, Truck, CreditCard, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/dashboard/status-badge';
 import { cn } from '@/lib/utils';
-import type { Order as OrderType } from '@/lib/mock-data';
+import type { Order as OrderType } from '@/lib/types';
 
 interface OrderCardProps {
   order: OrderType;

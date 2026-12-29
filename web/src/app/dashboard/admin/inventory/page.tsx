@@ -9,7 +9,7 @@ import { DataTable } from '@/components/admin/data-table';
 import { StatusBadge } from '@/components/dashboard/status-badge';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
-import { MOCK_ADMIN_INVENTORY, type InventoryItem } from '@/lib/mock-data';
+import { MOCK_ADMIN_INVENTORY, type InventoryItem } from '@/lib/types';
 
 // ---------------------------------------------------------------------------
 // Admin Inventory Management

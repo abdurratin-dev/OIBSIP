@@ -18,9 +18,9 @@ import { OrderCard } from '@/components/dashboard/order-card';
 import { StatusBadge } from '@/components/dashboard/status-badge';
 import { EmptyState } from '@/components/dashboard/empty-state';
 import { LoadingState } from '@/components/dashboard/loading-state';
-import type { Order as OrderType, Pizza as PizzaType } from '@/lib/mock-data';
+import type { Order as OrderType, Pizza as PizzaType } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { MOCK_ORDERS, MOCK_PIZZAS } from '@/lib/mock-data';
+import { MOCK_ORDERS, MOCK_PIZZAS } from '@/lib/types';
 
 // ---------------------------------------------------------------------------
 // Overview Page — Customer Dashboard

@@ -28,4 +28,11 @@ export const auth = betterAuth({
     client,
   }),
   plugins: [jwt()],
+  session : {
+    cookieCache : {
+      enabled : true,
+      strategy : "jwt",
+      maxAge : 60 * 24 * 7
+    }
+  }
 });

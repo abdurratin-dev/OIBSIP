@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/dashboard/empty-state';
 import { LoadingState } from '@/components/dashboard/loading-state';
 import { cn } from '@/lib/utils';
-import { MOCK_NOTIFICATIONS, type Notification } from '@/lib/mock-data';
+import { MOCK_NOTIFICATIONS, type Notification } from '@/lib/types';
 
 // ---------------------------------------------------------------------------
 // Notifications Page

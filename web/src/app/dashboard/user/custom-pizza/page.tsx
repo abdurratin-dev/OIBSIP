@@ -22,7 +22,7 @@ import {
   CHEESES,
   VEGETABLES,
   calculatePizzaBuilderPrice,
-} from '@/lib/mock-data';
+} from '@/lib/types';
 
 // ---------------------------------------------------------------------------
 // Custom Pizza Builder Page

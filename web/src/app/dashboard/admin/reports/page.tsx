@@ -7,7 +7,7 @@ import AdminLayout from '@/components/admin/layout';
 import AdminHeader from '@/components/admin/header';
 import { StatCard } from '@/components/dashboard/stat-card';
 import { formatCurrency } from '@/lib/utils';
-import { MOCK_ADMIN_REPORTS, MOCK_ADMIN_ORDERS, MOCK_ADMIN_PIZZAS } from '@/lib/mock-data';
+import { MOCK_ADMIN_REPORTS, MOCK_ADMIN_ORDERS, MOCK_ADMIN_PIZZAS } from '@/lib/types';
 
 // ---------------------------------------------------------------------------
 // Admin Reports & Analytics

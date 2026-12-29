@@ -10,7 +10,7 @@ import { DataTable } from '@/components/admin/data-table';
 import { StatusBadge } from '@/components/dashboard/status-badge';
 import { EmptyState } from '@/components/dashboard/empty-state';
 import { formatCurrency } from '@/lib/utils';
-import { MOCK_ADMIN_ORDERS, type PaymentTransaction } from '@/lib/mock-data';
+import { MOCK_ADMIN_ORDERS, type PaymentTransaction } from '@/lib/types';
 
 // ---------------------------------------------------------------------------
 // Admin Order Management

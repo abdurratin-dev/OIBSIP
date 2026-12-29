@@ -11,7 +11,7 @@ import { ConfirmDialog } from '@/components/dashboard/confirm-dialog';
 import { StatusBadge } from '@/components/dashboard/status-badge';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
-import { MOCK_ADMIN_PIZZAS, type PizzaManagementItem } from '@/lib/mock-data';
+import { MOCK_ADMIN_PIZZAS, type PizzaManagementItem } from '@/lib/types';
 import { authClient } from '@/lib/auth-client';
 
 // ---------------------------------------------------------------------------

@@ -12,6 +12,8 @@ type StatusVariant =
   | 'paid'
   | 'failed'
   | 'refunded'
+  | 'critical'
+  | 'warning'
   | 'default';
 
 interface StatusBadgeProps {
@@ -30,6 +32,8 @@ const statusStyles: Record<string, string> = {
   paid: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
   failed: 'bg-rose-100 text-rose-800 dark:bg-rose-900/20 dark:text-rose-300 border-rose-200 dark:border-rose-800',
   refunded: 'bg-amber-100 text-amber-800 dark:bg-amber-900/20 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+  critical: 'bg-rose-100 text-rose-800 dark:bg-rose-900/20 dark:text-rose-300 border-rose-200 dark:border-rose-800',
+  warning: 'bg-amber-100 text-amber-800 dark:bg-amber-900/20 dark:text-amber-300 border-amber-200 dark:border-amber-800',
   default: 'bg-muted text-muted-foreground dark:bg-muted/50',
 };
 
@@ -43,15 +47,19 @@ const statusLabels: Record<string, string> = {
   paid: 'Paid',
   failed: 'Failed',
   refunded: 'Refunded',
+  critical: 'Critical',
+  warning: 'Warning',
   default: 'Unknown',
 };
 
 export function StatusBadge({
   status,
-  variant = 'default',
+  variant,
   className,
 }: StatusBadgeProps) {
-  const key = (variant || status.toLowerCase()) as StatusVariant;
+  // Use the explicit variant when given, otherwise derive from `status`.
+  // (No default value for `variant` — it must not shadow the `status` prop.)
+  const key = (variant ?? status.toLowerCase()) as StatusVariant;
   return (
     <span
       className={cn(

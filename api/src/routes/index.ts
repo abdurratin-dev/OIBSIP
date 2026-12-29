@@ -9,10 +9,10 @@ import { authRoutes } from "../modules/auth/index.js";
 import { userRoutes } from "../modules/user/index.js";
 import { inventoryRoutes } from "../modules/inventory/index.js";
 import { paymentRoutes } from "../modules/payment/index.js";
-import { adminRoutes } from "../modules/admin/index.js";
 import pizzaRoutes from "../modules/pizza/pizza.routes.ts";
 import orderRoutes from "../modules/order/order.routes.ts";
 import chatRoute from "../modules/ai/index.ts";
+import adminRoutes from "../modules/admin/admin.routes.ts";
 
 const router = Router();
 

@@ -5,7 +5,7 @@
 
 import { Router } from "express";
 import { authMiddleware } from "../../middlewares/auth.middleware.js";
-import { roleMiddleware } from "../../middlewares/role.middleware.js";
+import { roleMiddleware, enforceRoleMiddleware } from "../../middlewares/role.middleware.js";
 import {
   getAdminDashboardController,
   listAllOrdersAdminController,
@@ -19,22 +19,20 @@ import {
   getAuditLogsController,
 } from "./admin.controller.js";
 
-const router = Router();
+const adminRoutes = Router();
 
-/**
- * GET /api/admin/dashboard — Admin dashboard overview (ADMIN only).
- */
-router.get(
+adminRoutes.get(
   "/dashboard",
   authMiddleware,
   roleMiddleware(["ADMIN"]),
+  enforceRoleMiddleware(["ADMIN"]),
   getAdminDashboardController
 );
 
 /**
  * GET /api/admin/orders — View all orders (ADMIN only).
  */
-router.get(
+adminRoutes.get(
   "/orders",
   authMiddleware,
   roleMiddleware(["ADMIN"]),
@@ -44,7 +42,7 @@ router.get(
 /**
  * GET /api/admin/orders/:orderId — View a specific order (ADMIN only).
  */
-router.get(
+adminRoutes.get(
   "/orders/:orderId",
   authMiddleware,
   roleMiddleware(["ADMIN"]),
@@ -54,7 +52,7 @@ router.get(
 /**
  * PUT /api/admin/orders/:orderId/status — Update order status (ADMIN only).
  */
-router.put(
+adminRoutes.put(
   "/orders/:orderId/status",
   authMiddleware,
   roleMiddleware(["ADMIN"]),
@@ -64,7 +62,7 @@ router.put(
 /**
  * GET /api/admin/inventory — List all inventory items (ADMIN only).
  */
-router.get(
+adminRoutes.get(
   "/inventory",
   authMiddleware,
   roleMiddleware(["ADMIN"]),
@@ -74,7 +72,7 @@ router.get(
 /**
  * PUT /api/admin/inventory/:itemId/stock — Manual stock update (ADMIN only).
  */
-router.put(
+adminRoutes.put(
   "/inventory/:itemId/stock",
   authMiddleware,
   roleMiddleware(["ADMIN"]),
@@ -84,7 +82,7 @@ router.put(
 /**
  * PUT /api/admin/inventory/:itemId/threshold — Configure threshold (ADMIN only).
  */
-router.put(
+adminRoutes.put(
   "/inventory/:itemId/threshold",
   authMiddleware,
   roleMiddleware(["ADMIN"]),
@@ -94,7 +92,7 @@ router.put(
 /**
  * POST /api/admin/accounts — Provision new admin account (ADMIN only).
  */
-router.post(
+adminRoutes.post(
   "/accounts",
   authMiddleware,
   roleMiddleware(["ADMIN"]),
@@ -104,7 +102,7 @@ router.post(
 /**
  * GET /api/admin/accounts — List admin accounts (ADMIN only).
  */
-router.get(
+adminRoutes.get(
   "/accounts",
   authMiddleware,
   roleMiddleware(["ADMIN"]),
@@ -114,11 +112,11 @@ router.get(
 /**
  * GET /api/admin/audit-logs — View system audit logs (ADMIN only).
  */
-router.get(
+adminRoutes.get(
   "/audit-logs",
   authMiddleware,
   roleMiddleware(["ADMIN"]),
   getAuditLogsController
 );
 
-export default router;
+export default adminRoutes;
